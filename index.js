@@ -1,9 +1,14 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const dotEnv = require("dotenv");
+const cors = require("cors");
+
+// Routes (comment out passengerRoutes for now)
 const userRoutes = require("./routes/userRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
-const cors = require("cors");
+const trainRoutes = require("./routes/trainRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
+ const passengerRoutes = require("./routes/passengerRoutes"); // Comment this out
 
 dotEnv.config();
 
@@ -26,6 +31,9 @@ app.get("/", (req, res) => {
 
 app.use("/user", userRoutes);
 app.use("/payment", paymentRoutes);
+app.use("/train", trainRoutes);
+app.use("/booking", bookingRoutes);
+app.use("/passenger", passengerRoutes); // Comment this out
 
 // Start server
 app.listen(PORT, () => {
